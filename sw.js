@@ -1,6 +1,6 @@
-const C='imsakiya-preview-v14-3';
+const C='imsakiya-preview-v15-1';
 const Q='imsakiya-preview-quran';
-const FILES=['./','./index.html','./app.css','./app.js','./data/times.js','./data/content.js','./manifest.webmanifest',
+const FILES=['./','./index.html','./app.css','./app.js','./data/times.js','./data/content.js','./data/audio.js','./manifest.webmanifest',
  './fonts/Cairo.woff2','./fonts/Amiri-Regular.woff2','./fonts/Amiri-Bold.woff2',
  './media/skyline.webp','./media/club_logo_sm.webp','./media/club_logo_white_sm.webp','./media/club_logo_sm.png','./media/club_logo_white_sm.png',
  './media/club_logo_720_white.png','./media/club_logo_anim_white.webp','./media/club_logo_anim_white.apng',
