@@ -52,3 +52,13 @@ window.AUDIO={
   {t:'سورة النجم', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/AlNajm1_up_by_muslem.mp3', sample:true}
  ]
 };
+
+// ٣) eidSong: أغنية «أهلاً بالعيد» لصفاء أبو السعود اللي بتشتغل لما يتفتح بوكس الهدايا في شاشة تهنئة العيد.
+//    المصدر الحالي: أرشيف الإنترنت (archive.org) — متحقق منه. لو تامر عايز يغيّرها: حط رابط ملف MP3 هنا، أو مسار ملف جوه التطبيق زي 'media/eid.mp3'.
+//    لو الرابط فاضي ''، البوكس هيتفتح بالبالونات والنجوم من غير صوت.
+window.AUDIO.eidSong='https://archive.org/download/20230317_20230317_1829/%D8%A7%D9%87%D9%84%D8%A7%20%D8%A8%D8%A7%D9%84%D8%B9%D9%8A%D8%AF.mp3';
+
+// ٤) الخواطر المرئية: لو الخاطرة فيديو، حط في u رابط يوتيوب (أي شكل: watch أو youtu.be أو shorts) أو رابط ملف MP4،
+//    والتطبيق هيعرف نوعها لوحده ويعرض مشغّل الفيديو. ولو حابب تحدد النوع بنفسك زوّد type:'video' أو type:'audio'.
+//    مثال: {t:'عنوان الخاطرة', u:'https://www.youtube.com/watch?v=XXXXXXXXXXX'}
+//    مثال: {t:'عنوان الخاطرة', u:'https://example.com/khatera.mp4'}
