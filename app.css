@@ -627,3 +627,13 @@ html[data-theme="light"] #foot #installBtn{background:#0d5b3e;color:#fff;border-
 @keyframes riseNote{0%{opacity:0;transform:translate(0,4px) scale(.3) rotate(0)}15%{opacity:1}70%{opacity:.95}100%{opacity:0;transform:translate(var(--x),-310px) scale(1.05) rotate(var(--r,0deg))}}
 html[data-theme="light"] .balloon.cont::after{background:rgba(60,60,60,.45)}
 @media (prefers-reduced-motion:reduce){.balloon.cont,.fnote{animation-duration:4s}}
+
+/* ===== v16.5: «إغلاق» في شاشة العيد + زر تبديل المظهر فوقه على اليمين ===== */
+#eidTheme{position:fixed;z-index:72;right:max(14px,calc(50% - 236px));bottom:calc(var(--navB2) + var(--footH) + 9px);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 13px 1px;border-radius:999px;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;line-height:1;white-space:nowrap;cursor:pointer;
+  color:#f3d77a;background:rgba(10,15,80,.92);border:1.5px solid rgba(243,198,75,.8);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#eidTheme svg{width:17px;height:17px;display:block;flex:0 0 auto}
+#eidTheme.hidden{display:none}
+#eidTheme:active{transform:scale(.96)}
+html[data-theme="light"] #eidTheme{color:#0d5b3e;background:#fffdf8;border-color:#c9a24a;box-shadow:0 2px 8px rgba(120,80,20,.15)}

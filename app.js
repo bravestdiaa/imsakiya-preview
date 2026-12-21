@@ -561,9 +561,11 @@ function drawerOpen(){const d=$('#drawer');return d.classList.contains('open')||
 function onMain(){return drawerOpen()||MAINS.includes(route);}
 function updateChrome(){
  const fb=$('#footBar');
- if(fb){const main=onMain();fb.textContent=main?'إغلاق الإمساكية':'رجوع';fb.dataset.mode=main?'close':'back';}
+ if(fb){const main=onMain();fb.textContent=main?(isEid()?'إغلاق':'إغلاق الإمساكية'):'رجوع';fb.dataset.mode=main?'close':'back';}
  const ib=$('#installBtn');
  if(ib)ib.classList.toggle('hidden',isInstalled()||isEid()||drawerOpen()||!['today','month','zad'].includes(route));
+ const et=$('#eidTheme');
+ if(et){et.classList.toggle('hidden',!isEid());syncEidTheme();}
 }
 function syncNav(){
  const nv=$('#nav');
@@ -740,6 +742,14 @@ $('#nav').innerHTML=
  '<button data-go="more">'+I.dots+'المزيد</button>';
 if(!$('#foot')){const ft=document.createElement('div');ft.id='foot';document.body.appendChild(ft);}
 if(!$('#footBar')){const fb=document.createElement('button');fb.id='footBar';fb.type='button';$('#foot').appendChild(fb);fb.onclick=footAction;}
+/* ===== v16.5: زر تبديل المظهر على شاشة العيد ===== */
+const EID_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const EID_MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>';
+function syncEidTheme(){const et=$('#eidTheme');if(!et)return;const dark=document.documentElement.dataset.theme!=='light';
+ et.innerHTML=(dark?EID_SUN:EID_MOON)+'<span>'+(dark?'فاتح':'غامق')+'</span>';
+ et.setAttribute('aria-label',dark?'التبديل إلى المظهر الفاتح':'التبديل إلى المظهر الغامق');}
+if(!$('#eidTheme')){const et=document.createElement('button');et.id='eidTheme';et.type='button';et.className='hidden';document.body.appendChild(et);
+ et.onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');syncEidTheme();};}
 if(!$('#installBtn')){const ib=document.createElement('button');ib.id='installBtn';ib.type='button';
  ib.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 2.6h6.8"/><path d="M8.6 5.6h6.8"/><path d="M12 8.4v7.2"/><path d="M7.4 12.2 12 16.6l4.6-4.4" fill="#fff" stroke="#fff"/><path d="M4.2 20.4h15.6" stroke-width="2.6"/></svg><span>تثبيت التطبيق</span>';
  $('#foot').appendChild(ib);ib.onclick=installClick;}
