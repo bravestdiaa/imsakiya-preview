@@ -77,7 +77,7 @@ function bdg(txt,cls){
  const cap=(c)=>'<svg class="'+c+'" viewBox="0 0 30 50" preserveAspectRatio="none"><path class="f" d="M0 1H5C12 1 14 11 19 17C22 21 27 23 29 25C27 27 22 29 19 33C14 39 12 49 5 49H0Z"/><path class="s" d="M0 1H5C12 1 14 11 19 17C22 21 27 23 29 25C27 27 22 29 19 33C14 39 12 49 5 49H0"/><path class="i" d="M0 4.5H4.5C10 4.5 11.5 13 16 19C18.5 22 22 23.6 23.4 25C22 26.4 18.5 28 16 31C11.5 37 10 45.5 4.5 45.5H0"/></svg>';
  return '<div class="bdg '+(cls||'')+'">'+cap('capL')+'<span>'+txt+'</span>'+cap('capR')+'</div>';
 }
-function header(){return TOP_ORN+'<div class="hdr"><div class="rk">رمضان كريم</div><div class="lg"><img class="lgL" src="media/club_logo_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"><img class="lgD" src="media/club_logo_white_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"></div><div class="club">النادي البحري<br>للنيابة الإدارية</div></div>';}
+function header(){return TOP_ORN+'<div class="hdr"><div class="rk">'+(isEid()?'عيد مبارك':'رمضان كريم')+'</div><div class="lg"><img class="lgL" src="media/club_logo_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"><img class="lgD" src="media/club_logo_white_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"></div><div class="club">النادي البحري<br>للنيابة الإدارية</div></div>';}
 function banner(){return '<div class="banner main"><img src="media/skyline.webp" alt="" width="1280" height="514"></div>';}
 function subHead(title,orn){
  return '<div class="subBanner"><img src="media/skyline.webp" alt="" width="1280" height="514"><h1>'+title+'</h1></div>'+
