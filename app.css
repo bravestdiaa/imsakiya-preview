@@ -595,3 +595,35 @@ html[data-theme="light"] .eidAudio button{border-color:var(--green);color:var(--
 html[data-theme="light"] .eidRestart{border-color:var(--green);color:var(--green);background:#fff}
 .eidRestart:active{opacity:.75}
 @media (max-height:760px){.giftBox .gsvg{width:150px;height:150px}.burst{top:88px}#view.eidView .eidWrap{gap:10px}}
+
+/* ===== v16.4: زر التثبيت جنب «إغلاق الإمساكية»، شاشة العيد: بالونات وأنغام مستمرة ورفع البوكس ===== */
+#foot{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--navB2);width:min(100% - 20px,500px);height:var(--footH);z-index:70;display:flex;flex-direction:row;align-items:stretch;gap:8px}
+#foot #footBar{position:static;left:auto;bottom:auto;transform:none;flex:1 1 auto;width:auto;min-width:0;height:100%}
+#foot #installBtn{position:static;right:auto;bottom:auto;flex:0 0 auto;height:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-direction:row-reverse;
+  background:#0d5b3e;color:#fff;border-radius:12px;padding:0 13px 1px;font-weight:800;font-size:13.5px;line-height:1;white-space:nowrap;
+  border:1px solid rgba(243,198,75,.75);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+#foot #installBtn svg{width:16px;height:16px;display:block;flex:0 0 auto}
+#foot #installBtn:active{transform:scale(.97)}
+#foot #installBtn.hidden{display:none}
+html[data-theme="light"] #foot #installBtn{background:#0d5b3e;color:#fff;border-color:#c9a24a}
+
+/* رفع البوكس والزرين لأعلى */
+#view.eidView .eidWrap{justify-content:flex-start;gap:14px;padding-top:4px}
+.giftArea{margin-top:-4px}
+.giftBox.open .gLbl,.giftBox.repack .gLbl{height:0;margin:0;padding-top:0;padding-bottom:0;border-width:0;overflow:hidden}
+.eidAudio{margin-top:2px;position:relative;z-index:4}
+.eidRestart{margin-top:8px;position:relative;z-index:4}
+
+/* رموز الأنغام في الانفجار */
+.bnote{position:absolute;left:-15px;top:-15px;width:30px;height:30px;opacity:0;animation:noteOut 1.7s ease-out var(--d) forwards;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.bnote svg{width:100%;height:100%;display:block}
+@keyframes noteOut{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.15) rotate(-25deg)}}
+
+/* استمرار الخروج */
+.balloon.cont{opacity:0;animation:riseCont var(--dur,4s) ease-out forwards}
+@keyframes riseCont{0%{opacity:0;transform:translate(0,6px) scale(.35)}14%{opacity:.95}70%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-330px) scale(1) rotate(var(--r,0deg))}}
+.fnote{position:absolute;left:-17px;top:-17px;width:34px;height:34px;opacity:0;animation:riseNote var(--dur,3.8s) ease-out forwards;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.fnote svg{width:100%;height:100%;display:block}
+@keyframes riseNote{0%{opacity:0;transform:translate(0,4px) scale(.3) rotate(0)}15%{opacity:1}70%{opacity:.95}100%{opacity:0;transform:translate(var(--x),-310px) scale(1.05) rotate(var(--r,0deg))}}
+html[data-theme="light"] .balloon.cont::after{background:rgba(60,60,60,.45)}
+@media (prefers-reduced-motion:reduce){.balloon.cont,.fnote{animation-duration:4s}}
