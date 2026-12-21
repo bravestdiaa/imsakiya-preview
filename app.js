@@ -382,8 +382,7 @@ function eidTime(){
 const GIFT='<svg viewBox="0 0 120 120" aria-hidden="true"><g class="gBase"><rect x="18" y="52" width="84" height="56" rx="6" fill="#b3122b"/><rect x="52" y="52" width="16" height="56" fill="#f3c64b"/><rect x="14" y="46" width="92" height="4" fill="#8d0d22" opacity=".0"/></g>'+
  '<g class="gLid"><rect x="12" y="36" width="96" height="20" rx="5" fill="#d4172f"/><rect x="52" y="36" width="16" height="20" fill="#f7d060"/><path d="M60 36C50 34 34 30 34 20c0-7 10-8 15-2 5 5 9 13 11 18z" fill="#f3c64b" stroke="#c99a22" stroke-width="2"/><path d="M60 36c10-2 26-6 26-16 0-7-10-8-15-2-5 5-9 13-11 18z" fill="#f3c64b" stroke="#c99a22" stroke-width="2"/><circle cx="60" cy="35" r="5" fill="#ffe28a"/></g></svg>';
 V.eid=function(){
- return header()+
- '<div class="eidWrap">'+
+ return '<div class="eidWrap">'+
   '<div class="eidClub"><img class="lgL" src="media/club_logo_sm.webp" alt=""><img class="lgD" src="media/club_logo_white_sm.webp" alt=""><div>النادي البحري للنيابة الإدارية</div></div>'+
   '<div class="eidCard card hi">'+
    '<div class="eidT">عيد فطر مبارك</div>'+
@@ -394,31 +393,54 @@ V.eid=function(){
   '<div class="giftArea" id="giftArea"><div class="burst" id="burst"></div>'+
    '<button class="giftBox" id="giftBox" aria-label="اضغط هنا"><span class="gsvg">'+GIFT+'</span><span class="gLbl">اضغط هنا</span></button>'+
    '<div class="eidAudio hidden" id="eidCtl"><button id="eidToggle" aria-label="إيقاف الأغنية">'+I.pause+'</button><span>أهلاً بالعيد</span></div>'+
+   '<button type="button" class="eidRestart hidden" id="eidRestart">البدء من جديد</button>'+
   '</div>'+
  '</div>';
 };
-let eidAudio=null, eidOpened=false;
+let eidAudio=null, eidOpened=false, eidRepack=false;
 V.eid.after=function(){
  const box=$('#giftBox'); if(!box)return;
- const ctl=$('#eidCtl'), tg=$('#eidToggle');
+ const ctl=$('#eidCtl'), tg=$('#eidToggle'), rs=$('#eidRestart');
  const setIc=()=>{tg.innerHTML=(eidAudio&&!eidAudio.paused)?I.pause:I.play;};
- if(eidOpened){box.classList.add('open');ctl.classList.remove('hidden');setIc();}
- box.onclick=()=>{
-  if(eidOpened)return; eidOpened=true;
-  box.classList.add('open');
-  burstFx($('#burst'));
+ const showCtl=on=>{ctl.classList.toggle('hidden',!on);if(rs)rs.classList.toggle('hidden',!on);};
+ const ensureAudio=url=>{if(!eidAudio){eidAudio=new Audio(url);eidAudio.preload='auto';eidAudio.addEventListener('play',setIc);eidAudio.addEventListener('pause',setIc);eidAudio.addEventListener('ended',setIc);}};
+ const playSong=()=>{
   const url=(AU.eidSong||'').trim();
-  if(url){
-   if(!eidAudio){eidAudio=new Audio(url);eidAudio.preload='auto';eidAudio.addEventListener('play',setIc);eidAudio.addEventListener('pause',setIc);eidAudio.addEventListener('ended',setIc);}
-   try{eidAudio.currentTime=0;}catch(e){}
-   eidAudio.play().catch(()=>{if(!navigator.onLine)offlineSheet();});
-  }
-  setTimeout(()=>{ctl.classList.remove('hidden');setIc();},700);
+  if(!url)return;
+  ensureAudio(url);
+  try{eidAudio.currentTime=0;}catch(e){}
+  eidAudio.play().catch(()=>{if(!navigator.onLine)offlineSheet();});
+ };
+ const openBox=()=>{
+  eidOpened=true;
+  box.classList.remove('repack');box.classList.add('open');
+  burstFx($('#burst'));
+  playSong();
+  setTimeout(()=>{if($('#eidCtl')===ctl&&eidOpened&&!eidRepack){showCtl(true);setIc();}},700);
+ };
+ if(eidOpened&&!eidRepack){box.classList.add('open');showCtl(true);setIc();}
+ else if(eidRepack){box.classList.add('repack');}
+ box.onclick=()=>{
+  if(eidOpened||eidRepack)return;
+  openBox();
  };
  tg.onclick=()=>{
-  if(!eidAudio){const url=(AU.eidSong||'').trim();if(!url)return;eidAudio=new Audio(url);}
+  if(!eidAudio){const url=(AU.eidSong||'').trim();if(!url)return;ensureAudio(url);}
   if(!navigator.onLine&&eidAudio.paused){offlineSheet();return;}
   if(eidAudio.paused){if(eidAudio.ended)eidAudio.currentTime=0;eidAudio.play().catch(()=>{});}else eidAudio.pause();
+ };
+ if(rs)rs.onclick=()=>{
+  if(eidRepack||!eidOpened)return;
+  eidRepack=true;eidOpened=false;
+  if(eidAudio){eidAudio.pause();try{eidAudio.currentTime=0;}catch(e){}}
+  showCtl(false);
+  const bu=$('#burst');if(bu)bu.innerHTML='';
+  box.classList.remove('open');box.classList.add('repack');
+  setTimeout(()=>{
+   eidRepack=false;
+   if($('#giftBox')!==box)return;
+   openBox();
+  },650);
  };
 };
 function burstFx(host){
@@ -499,6 +521,7 @@ function syncNav(){
  const nv=$('#nav');
  const eid=isEid();
  nv.classList.toggle('eidNav',eid);
+ nv.classList.toggle('hidden',eid);
  nv.querySelectorAll('button').forEach(b=>{
   const g=b.dataset.go;
   b.classList.toggle('hidden',eid&&g!=='more');
@@ -556,7 +579,7 @@ function closeDrawer(now){const d=$('#drawer');if(!d.classList.contains('open'))
 function exitApp(){
  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}catch(e){}
  try{window.close();}catch(e){}
- setTimeout(()=>{if(document.visibilityState==='visible'){closeDrawer();infoSheet('الخروج من التطبيق','لقفل التطبيق، استخدم زر الرجوع أو زر الصفحة الرئيسية في موبايلك.');}},500);
+ setTimeout(()=>{if(document.visibilityState==='visible'){closeDrawer();infoSheet('الخروج من التطبيق','لإغلاق الإمساكية اضغط زر القائمة الرئيسية في هاتفك');}},500);
 }
 
 /* ---------- sheets ---------- */
