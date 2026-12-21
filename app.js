@@ -746,7 +746,7 @@ if(!$('#footBar')){const fb=document.createElement('button');fb.id='footBar';fb.
 const EID_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 const EID_MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>';
 function syncEidTheme(){const et=$('#eidTheme');if(!et)return;const dark=document.documentElement.dataset.theme!=='light';
- et.innerHTML=(dark?EID_SUN:EID_MOON)+'<span>'+(dark?'فاتح':'غامق')+'</span>';
+ et.innerHTML=dark?EID_SUN:EID_MOON;
  et.setAttribute('aria-label',dark?'التبديل إلى المظهر الفاتح':'التبديل إلى المظهر الغامق');}
 if(!$('#eidTheme')){const et=document.createElement('button');et.id='eidTheme';et.type='button';et.className='hidden';document.body.appendChild(et);
  et.onclick=()=>{setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');syncEidTheme();};}
