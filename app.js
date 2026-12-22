@@ -592,12 +592,12 @@ function footAction(){
 
 /* ---------- تثبيت التطبيق ---------- */
 let deferredInstall=null, installedFlag=false;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;updateChrome();});
-window.addEventListener('appinstalled',()=>{installedFlag=true;LS.set('installed',true);deferredInstall=null;updateChrome();});
-function isInstalled(){return installedFlag||LS.get('installed',false)||standalone();}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installedFlag=false;updateChrome();});
+window.addEventListener('appinstalled',()=>{installedFlag=true;deferredInstall=null;updateChrome();});
+function isInstalled(){return installedFlag||standalone();}
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function installHelpHTML(){
- return '<div class="instHelp"><div class="ihT">على أندرويد</div><ol><li>افتح الإمساكية في متصفح كروم.</li><li>اضغط زر «تثبيت التطبيق» الأخضر اللي فوق تبويب «اليوم»، أو افتح قائمة المتصفح (⋮) واختار «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</li><li>اضغط «تثبيت»، وهتلاقي أيقونة الإمساكية على الشاشة الرئيسية.</li></ol>'+
+ return '<div class="instHelp"><div class="ihT">على أندرويد</div><ol><li>افتح الإمساكية في متصفح كروم.</li><li>اضغط زر «تثبيت التطبيق» الأخضر أسفل الشاشة بجانب زر «إغلاق الإمساكية»، أو افتح قائمة المتصفح (⋮) واختار «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</li><li>اضغط «تثبيت»، وهتلاقي أيقونة الإمساكية على الشاشة الرئيسية.</li></ol>'+
  '<div class="ihT">على آيفون</div><ol><li>افتح الإمساكية في متصفح Safari.</li><li>اضغط زر المشاركة (مربع بيطلع منه سهم لفوق) أسفل الشاشة.</li><li>اختار «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة»، وهتلاقي أيقونة الإمساكية على الشاشة الرئيسية.</li></ol></div>';
 }
 function installHelpSheet(){const s=sheet('<h3>طريقة تثبيت التطبيق</h3>'+installHelpHTML()+'<div class="sb"><button>تمام</button></div>');s.querySelector('.sb button').onclick=()=>s.remove();}
