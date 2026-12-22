@@ -86,6 +86,8 @@ function subHead(title,orn){
 function dayPill(){const i=dayIdx();return '<div class="pillRow"><span class="pill">'+ar(i+1)+' رمضان</span></div>';}
 function backBtn(to){return '';}
 function topBack(to){return '';}
+/* ===== v17.2: سهم رجوع صغير فوق في اليمين للصفحات الفرعية (بدل زر «رجوع» السفلي) ===== */
+const TOP_BACK='<button type="button" class="topBack" aria-label="رجوع" title="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>';
 
 /* ---------- theme ---------- */
 function setTheme(t){document.documentElement.dataset.theme=t;LS.set('theme',t);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#070a4f':'#fdf2e7';
@@ -523,6 +525,7 @@ function render(keepScroll){
  el.className=(v.fill?'fill':'')+(route==='eid'?' eidView':'');
  if(route!=='eid')stopEidFlow();
  el.innerHTML=v();
+ if(!isEid()&&!MAINS.includes(route))el.insertAdjacentHTML('afterbegin',TOP_BACK);
  syncNav();
  if(v.after)v.after();
  window.scrollTo(0,y);
@@ -560,14 +563,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
  if(dOpen)closeDrawer(true);
  go(r);});
 
-/* ---------- الشريط السفلي: رجوع / إغلاق الإمساكية ---------- */
+/* ---------- الشريط السفلي: زر «تثبيت التطبيق» فقط لحد ما يتثبّت (v17.2) ---------- */
 function drawerOpen(){const d=$('#drawer');return d.classList.contains('open')||(!d.classList.contains('hidden')&&!!d.innerHTML&&d.dataset.opening==='1');}
 function onMain(){return drawerOpen()||MAINS.includes(route);}
 function updateChrome(){
- const fb=$('#footBar');
- if(fb){const main=onMain();fb.textContent=main?(isEid()?'إغلاق':'إغلاق الإمساكية'):'رجوع';fb.dataset.mode=main?'close':'back';}
+ const showFoot=!isInstalled()&&!isEid()&&!drawerOpen()&&['today','month','zad'].includes(route);
+ const ft=$('#foot');if(ft)ft.classList.toggle('hidden',!showFoot);
+ document.documentElement.classList.toggle('no-foot',!showFoot);
  const ib=$('#installBtn');
- if(ib)ib.classList.toggle('hidden',isInstalled()||isEid()||drawerOpen()||!['today','month','zad'].includes(route));
+ if(ib)ib.classList.toggle('hidden',!showFoot);
+ const tb=document.querySelector('#view > .topBack');
+ if(tb)tb.onclick=stepBack;
  const et=$('#eidTheme');
  if(et){et.classList.toggle('hidden',!isEid());syncEidTheme();}
 }
@@ -583,12 +589,6 @@ function syncNav(){
   b.classList.toggle('on',g==='more'?drawerOpen():(g==='eid'?route==='eid'&&!drawerOpen():g===navOf(route)&&!drawerOpen()));
  });
 }
-function footAction(){
- if(!onMain()){stepBack();return;}
- const inst=isInstalled();
- const s=sheet('<h3 class="exitQ">'+(inst?'الخروج من الإمساكية؟':'الخروج بدون تثبيت الإمساكية على الشاشة الرئيسية؟')+'</h3><div class="sb"><button data-a="1">نعم</button><button>لا</button></div>');
- s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.remove();if(b.dataset.a)exitApp();});
-}
 
 /* ---------- تثبيت التطبيق ---------- */
 let deferredInstall=null, installedFlag=false;
@@ -597,7 +597,7 @@ window.addEventListener('appinstalled',()=>{installedFlag=true;deferredInstall=n
 function isInstalled(){return installedFlag||standalone();}
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
 function installHelpHTML(){
- return '<div class="instHelp"><div class="ihT">على أندرويد</div><ol><li>افتح الإمساكية في متصفح كروم.</li><li>اضغط زر «تثبيت التطبيق» الأخضر أسفل الشاشة بجانب زر «إغلاق الإمساكية»، أو افتح قائمة المتصفح (⋮) واختار «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</li><li>اضغط «تثبيت»، وهتلاقي أيقونة الإمساكية على الشاشة الرئيسية.</li></ol>'+
+ return '<div class="instHelp"><div class="ihT">على أندرويد</div><ol><li>افتح الإمساكية في متصفح كروم.</li><li>اضغط زر «تثبيت التطبيق» الأخضر أسفل الشاشة، أو افتح قائمة المتصفح (⋮) واختار «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</li><li>اضغط «تثبيت»، وهتلاقي أيقونة الإمساكية على الشاشة الرئيسية.</li></ol>'+
  '<div class="ihT">على آيفون</div><ol><li>افتح الإمساكية في متصفح Safari.</li><li>اضغط زر المشاركة (مربع بيطلع منه سهم لفوق) أسفل الشاشة.</li><li>اختار «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة»، وهتلاقي أيقونة الإمساكية على الشاشة الرئيسية.</li></ol></div>';
 }
 function installHelpSheet(){const s=sheet('<h3>طريقة تثبيت التطبيق</h3>'+installHelpHTML()+'<div class="sb"><button>تمام</button></div>');s.querySelector('.sb button').onclick=()=>s.remove();}
@@ -745,7 +745,6 @@ $('#nav').innerHTML=
 
  '<button data-go="more">'+I.dots+'المزيد</button>';
 if(!$('#foot')){const ft=document.createElement('div');ft.id='foot';document.body.appendChild(ft);}
-if(!$('#footBar')){const fb=document.createElement('button');fb.id='footBar';fb.type='button';$('#foot').appendChild(fb);fb.onclick=footAction;}
 /* ===== v16.5: زر تبديل المظهر على شاشة العيد ===== */
 const EID_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 const EID_MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>';

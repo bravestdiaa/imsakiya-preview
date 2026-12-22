@@ -637,3 +637,27 @@ html[data-theme="light"] .balloon.cont::after{background:rgba(60,60,60,.45)}
 #eidTheme.hidden{display:none}
 #eidTheme:active{transform:scale(.96)}
 html[data-theme="light"] #eidTheme{color:#0d5b3e;background:#fffdf8;border-color:#c9a24a;box-shadow:0 2px 8px rgba(120,80,20,.15)}
+
+
+/* ===== v17.2: بدون «إغلاق الإمساكية»/«رجوع» السفلي؛ #foot فيه زر التثبيت فقط ويختفي بعد التثبيت ===== */
+#foot{justify-content:center;align-items:center;height:auto}
+#foot.hidden{display:none}
+#foot #installBtn{flex:0 0 auto;height:34px;border-radius:999px;padding:0 18px 1px;font-size:14.5px;gap:7px}
+html.no-foot{--footH:0px}
+html.no-foot #foot{display:none}
+html.no-foot #nav{bottom:calc(8px + env(safe-area-inset-bottom))}
+html.no-foot[data-theme="light"] #nav{bottom:0;width:min(100%,520px);border-radius:0;border-width:1px 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));height:calc(var(--navH) + 10px + env(safe-area-inset-bottom))}
+html.no-foot[data-theme="light"] #view{padding-bottom:calc(var(--navH) + 34px + env(safe-area-inset-bottom))}
+html.no-foot[data-theme="light"] #drawer .panel{padding-bottom:calc(var(--navH) + 30px + env(safe-area-inset-bottom))}
+#view.eidView{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#eidTheme{bottom:calc(16px + env(safe-area-inset-bottom))}
+
+/* ===== v17.2: سهم الرجوع الصغير أعلى يمين الصفحات الفرعية ===== */
+#view > .topBack{position:absolute;top:calc(env(safe-area-inset-top) + 10px);inset-inline-start:14px;z-index:6;
+  width:36px;height:36px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  color:#f3d77a;background:rgba(7,10,79,.55);border:1.4px solid rgba(243,198,75,.75);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#view > .topBack svg{width:20px;height:20px;display:block}
+#view > .topBack:active{transform:scale(.94)}
+html[data-theme="light"] #view > .topBack{color:#0d5b3e;background:rgba(255,253,248,.92);border-color:#c9a24a;box-shadow:0 2px 8px rgba(120,80,20,.15)}
+html[data-theme="light"] .subLight h1{padding:0 54px}
