@@ -313,14 +313,21 @@ function zAfter(k){
  $('#zReset').onclick=()=>{LS.set(zKey(k),{});render(true);};
 }
 ['morning','evening','sleep'].forEach(k=>{V['z-'+k]=()=>zView(k);V['z-'+k].after=()=>zAfter(k);});
-/* خواطر: خاطرة واحدة كل يوم بالتبادل — الأيام الفردية نصية، والزوجية صوتية للشيخ الشعراوي. المعروض تراكمي (من اليوم الأول لليوم الحالي) */
-function khItems(N){
- const out=[];
- for(let d=1;d<=N;d++){
-  if(d%2===1){const j=(d-1)/2;if(C.khawater[j])out.push({day:d,type:'t',idx:j});}
-  else{const a=d/2-1;if((AU.khawater||[])[a])out.push({day:d,type:'a',idx:a});}
- }
- return out;
+/* خواطر (v17): كل يوم من الثلاثين له خاطرة نصية في C.khawater[day-1].
+   ولو اليوم ده ليه خاطرة مرئية/صوتية برابط حقيقي في AU.khawater (ملف data/audio.js) بتظهر بدل النص. */
+function khOverride(d){
+ const L=AU.khawater; if(!L)return null;
+ let x=null;
+ if(Array.isArray(L)) x=L.find(e=>e&&typeof e==='object'&&Number(e.day)===d)||null;
+ else if(typeof L==='object') x=L[d]||L[String(d)]||null;
+ if(!x||typeof x!=='object')return null;
+ return String(x.u||x.video||'').trim()?x:null;
+}
+function khToday(){
+ const d=dayIdx()+1, ov=khOverride(d);
+ if(ov)return {day:d,type:'a',x:ov};
+ const k=(C.khawater||[])[d-1];
+ return k?{day:d,type:'t',k}:null;
 }
 function khMediaKind(x){
  if(x.type==='video'||x.type==='audio')return x.type;
@@ -330,28 +337,26 @@ function khMediaKind(x){
 }
 function ytId(u){const m=String(u||'').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);return m?m[1]:null;}
 V.khawater=function(){
- const N=dayIdx()+1;
- const items=khItems(N);
- const it=items.length?items[items.length-1]:null;
+ const it=khToday();
  let body='';
  if(!it){body='<div class="card kHead small">خاطرة جديدة كل يوم</div>';}
  else if(it.type==='t'){
-  const k=C.khawater[it.idx];
+  const k=it.k;
   body='<div class="card hi kcard"><div class="hTop"><div class="pillRow"><span class="pill" style="font-size:15px;padding:2px 22px">خاطرة اليوم</span></div></div>'+
    '<div class="kTitle">'+esc(k.title)+'</div>'+
    '<div class="kread in">'+k.body.split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div>';
  }else{
-  const x=AU.khawater[it.idx];
+  const x=it.x;
   const kind=khMediaKind(x), url=x.u||x.video||'';
   let media='';
   if(kind==='video'){
    const id=ytId(url);
-   media=id?'<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="'+esc(x.t)+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+   media=id?'<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="'+esc(x.t||x.title||'')+'" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
           :'<div class="vbox"><video id="kv" controls playsinline preload="metadata" src="'+esc(url)+'"></video></div>';
   }else media=playerHTML();
   body='<div class="card hi player kcard"><div class="pillRow kpill"><span class="pill" style="font-size:15px;padding:2px 22px">خاطرة اليوم</span></div>'+
    (x.sample?'<div class="sampleBadge">خاطرة تجريبية</div>':'')+
-   '<div class="pt">'+esc(String(x.t).replace(/^خاطرة صوتية:\s*/,''))+'</div><div class="pr">بصوت '+esc(AU.khReciter||'الشيخ الشعراوي')+'</div>'+
+   '<div class="pt">'+esc(String(x.t||x.title||'').replace(/^خاطرة صوتية:\s*/,''))+'</div><div class="pr">بصوت '+esc(AU.khReciter||'الشيخ الشعراوي')+'</div>'+
    (kind==='audio'?'<div class="pn" id="pst">جاهز للتشغيل</div>':'')+
    media+'</div>';
  }
@@ -359,16 +364,15 @@ V.khawater=function(){
   '<div class="khDaily">خاطرة جديدة كل يوم</div>';
 };
 V.khawater.after=function(){
- const N=dayIdx()+1, items=khItems(N);
- const it=items.length?items[items.length-1]:null;
+ const it=khToday();
  if(!it||it.type!=='a')return;
- const x=AU.khawater[it.idx], url=x.u||x.video||'';
+ const x=it.x, url=x.u||x.video||'';
  if(khMediaKind(x)==='video'){
   const v=$('#kv');
   if(v){v.addEventListener('play',()=>{if(!navigator.onLine){v.pause();offlineSheet();}});v.addEventListener('error',()=>{if(!navigator.onLine)offlineSheet();});}
   return;
  }
- bindPlayer(url,'kh'+it.idx,{title:x.t,artist:AU.khReciter||'الشيخ الشعراوي'});
+ bindPlayer(url,'kh'+it.day,{title:x.t||x.title||'',artist:AU.khReciter||'الشيخ الشعراوي'});
 };
 
 /* ---------- شاشة تهنئة عيد الفطر ---------- */
@@ -391,7 +395,7 @@ V.eid=function(){
    '<div class="eidP">موعد صلاة العيد في '+esc(T.cities[city()].name)+'<b>'+t12(eidTime())+' صباحًا</b></div>'+
   '</div>'+
   '<div class="giftArea" id="giftArea"><div class="burst" id="burst"></div>'+
-   '<button class="giftBox" id="giftBox" aria-label="اضغط هنا"><span class="gsvg">'+GIFT+'</span><span class="gLbl">اضغط هنا</span></button>'+
+   '<button class="giftBox" id="giftBox" aria-label="أهلاً بالعيد"><span class="gsvg">'+GIFT+'</span><span class="gLbl">أهلاً بالعيد</span></button>'+
    '<div class="eidAudio hidden" id="eidCtl"><button id="eidToggle" aria-label="إيقاف الأغنية">'+I.pause+'</button><span>أهلاً بالعيد</span></div>'+
    '<button type="button" class="eidRestart hidden" id="eidRestart">البدء من جديد</button>'+
   '</div>'+

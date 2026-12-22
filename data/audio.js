@@ -2,9 +2,20 @@
 // 1) juz: ٣٠ رابط، رابط لكل جزء كامل في ملف واحد متصل (ترتيب الأجزاء من ١ إلى ٣٠).
 //    المصدر الحالي: أرشيف الإنترنت (archive.org) — الشيخ محمود علي البنا، مرتل، ٣٠ جزءًا.
 //    لو تامر رفع ملفاته: بدّل الروابط هنا بنفس الترتيب.
-// 2) khawater: الخواطر الصوتية للشيخ الشعراوي، بالترتيب: الأولى تظهر يوم ٢ رمضان، والثانية يوم ٤، وهكذا (الأيام الزوجية).
-//    كل عنصر: t = العنوان، u = رابط الملف، sample:true = خاطرة تجريبية (تظهر عليها علامة «خاطرة تجريبية»).
-//    لما تحط الخاطرة الأصلية: غيّر u والعنوان وشيل sample:true وتختفي العلامة تلقائيًا.
+// 2) khawater: خواطر مرئية أو صوتية اختيارية لأي يوم من أيام رمضان (من ١ إلى ٣٠). — v17
+//    الأصل إن كل يوم بيعرض خاطرته النصية من ملف data/content.js (C.khawater)، والقائمة دي فاضية افتراضيًا.
+//    لو حبيت تحط خاطرة مرئية أو صوتية (مثلًا للشيخ الشعراوي) ليوم معيّن، ضيف سطر بالشكل ده:
+//      {day:10, title:'عنوان الخاطرة', u:'https://www.youtube.com/watch?v=XXXXXXXXXXX', type:'video'},
+//    - day: رقم اليوم في رمضان من ١ إلى ٣٠ (اليوم ده بس اللي هيعرض الفيديو/الصوت بدل الخاطرة النصية).
+//    - u: رابط يوتيوب (watch أو youtu.be أو shorts) أو رابط ملف MP4 أو رابط ملف MP3.
+//    - type: اختياري، 'video' أو 'audio' (لو مش موجود التطبيق بيعرف النوع من الرابط لوحده).
+//    - ينفع كمان تحط video بدل u: {day:17, title:'...', video:'https://example.com/khatera.mp4'}
+//    مثال لو حبيت تضيف خاطرتين ليومين:
+//      khawater:[
+//       {day:2,  title:'خاطرة اليوم الثاني', u:'https://youtu.be/XXXXXXXXXXX'},
+//       {day:10, title:'خاطرة نصر أكتوبر',  u:'https://example.com/khatera10.mp3', type:'audio'}
+//      ],
+//    ولو شلت السطر، اليوم هيرجع يعرض خاطرته النصية تلقائيًا. ولو الرابط فاضي اليوم هيعرض النصية برضه.
 window.AUDIO={
  juzReciter:'الشيخ محمود علي البنا',
  khReciter:'الشيخ محمد متولي الشعراوي',
@@ -40,17 +51,7 @@ window.AUDIO={
   'https://archive.org/download/quran-mahmoud-ali-albanna-per-juz-no-sound-effects/29.mp3',
   'https://archive.org/download/quran-mahmoud-ali-albanna-per-juz-no-sound-effects/30.mp3'
  ],
- khawater:[
-  {t:'سورة الناس', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/034-AlNaas_up_by_muslem.mp3', sample:true},
-  {t:'سورة المؤمنون', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/AlMu2menun01_up_by_muslem.mp3', sample:true},
-  {t:'سورة الحشر', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/Al7ashr5_up_by_muslem.mp3', sample:true},
-  {t:'سورة العاديات', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/010-Al3adeyat_up_by_muslem.mp3', sample:true},
-  {t:'سورة الرحمن (١)', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/AlRa7man1_up_by_muslem.mp3', sample:true},
-  {t:'سورة النبأ', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/AlNaba22_up_by_muslem.mp3', sample:true},
-  {t:'سورة الرحمن (٢)', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/AlRa7man5_up_by_muslem.mp3', sample:true},
-  {t:'سورة الكافرون', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/026-AlKaferun_up_by_muslem.mp3', sample:true},
-  {t:'سورة النجم', u:'https://archive.org/download/Khwater_Al-Sharawy_Fi_Tafsir_up-by-muslem/AlNajm1_up_by_muslem.mp3', sample:true}
- ]
+ khawater:[]
 };
 
 // ٣) eidSong: أغنية «أهلاً بالعيد» لصفاء أبو السعود اللي بتشتغل لما يتفتح بوكس الهدايا في شاشة تهنئة العيد.
