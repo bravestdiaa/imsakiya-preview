@@ -531,36 +531,103 @@ function render(keepScroll){
  window.scrollTo(0,y);
  updateChrome();
 }
-/* التنقل: سجل داخلي للصفحات علشان «رجوع» في الشريط السفلي يرجّع خطوة خطوة */
+/* التنقل (v17.3): «اليوم» دايمًا في العمق 0، التبويبات الرئيسية التانية عمق 1، الصفحات الفرعية عمق 2، صفحات المستوى التاني عمق 3.
+   عمق 0: today | عمق 1: month أو zad | عمق 2: hadith/khawater/adhkar/quran | عمق 3: read/listen/z-*
+   درج «المزيد» لو مفتوح بياخد مدخل زيادة فوق العمق الحالي */
 const MAINS=['today','month','zad','eid'];
 let navStack=[];
+let depth=0;          /* عمق مدخل السجل الحالي (شامل درج المزيد لو مفتوح) */
+let drawerInHist=false;/* الدرج المفتوح ليه مدخل في السجل */
+let pendingNav=null;  /* تبويب رئيسي هنستبدله بعد history.go */
+function lvl(r){
+ if(r==='today'||r==='eid')return 0;
+ if(r==='month'||r==='zad')return 1;
+ if(r==='read'||r==='listen'||String(r).startsWith('z-'))return 3;
+ return 2;
+}
+function parentRoute(r){
+ if(r==='read'||r==='listen')return 'quran';
+ if(String(r).startsWith('z-'))return 'adhkar';
+ if(lvl(r)===2)return 'zad';
+ if(lvl(r)===1)return 'today';
+ return 'today';
+}
+function pauseAudioIf(from,to){if(r_isAudio(from)&&from!==to&&P.audio)P.audio.pause();}
+function pushEntry(r,d){history.pushState({r,depth:d},'','#'+r);depth=d;}
+function replaceEntry(r,d){history.replaceState({r,depth:d},'','#'+r);depth=d;}
+/* لو الدرج مفتوح وقت التنقل لتبويب: نرجع خطوة لمدخل الصفحة اللي تحت الدرج الأول، وبعدين ننفّذ التنقل (pendingDrawer) */
+let pendingDrawer=null;
 function go(r){
  if(isEid()&&r!=='eid')return;
+ if(!V[r])return;
+ if(drawerInHist){
+  drawerInHist=false;hideDrawer(true);
+  if(r===route){history.back();return;}
+  pendingDrawer=r;history.back();return;
+ }
  if(r===route)return;
  if(r!=='read'&&r!=='listen')viewJuz=null;
- if(MAINS.includes(r))navStack=[];else navStack.push(route);
- history.pushState({r,s:navStack.slice()},'', '#'+r);route=r;render();
+ const t=lvl(r);
+ if(t===0){
+  if(depth>0){history.go(-depth);return;}
+  pauseAudioIf(route,r);route=r;render();return;
+ }
+ if(t===1){
+  if(depth===0){pushEntry(r,1);}
+  else if(depth===1){replaceEntry(r,1);}
+  else{pendingNav=r;history.go(-(depth-1));return;}
+  pauseAudioIf(route,r);route=r;render();return;
+ }
+ /* صفحة فرعية */
+ if(t>depth){
+  /* نكمّل الآباء الناقصين (مثلًا لو صفحة فرعية اتفتحت من «اليوم») */
+  let chain=[],p=parentRoute(r);
+  while(lvl(p)>depth){chain.unshift(p);p=parentRoute(p);}
+  if(depth===0&&lvl(r)>=2&&!chain.includes('zad')&&route!=='zad')chain.unshift('zad');
+  chain.forEach(c=>pushEntry(c,lvl(c)));
+  pushEntry(r,t);
+ }else if(t===depth){replaceEntry(r,t);}
+ else{pendingNav=r;history.go(-(depth-t));return;}
+ pauseAudioIf(route,r);route=r;render();
 }
 function stepBack(){
- let prev=navStack.pop();
- if(!prev)prev=navOf(route)==='zad'&&route!=='zad'?(route==='listen'||route==='read'?'quran':(route.startsWith('z-')?'adhkar':'zad')):'today';
- if(P.audio&&!P.audio.paused&&route!=='listen'&&route!=='khawater'){}
- if(r_isAudio(route)&&P.audio)P.audio.pause();
- route=prev;history.replaceState({r:route,s:navStack.slice()},'','#'+route);render();
+ if(drawerInHist||drawerOpen()){closeDrawer();return;}
+ if(depth>0){history.back();return;}
 }
 function r_isAudio(r){return r==='listen'||r==='khawater';}
 window.addEventListener('popstate',e=>{
  const st=e.state||{};
- let r=st.r||(location.hash||'#today').slice(1);if(!V[r])r='today';
+ let r=st.r||'today';if(!V[r])r='today';
  if(isEid())r='eid';
- navStack=Array.isArray(st.s)?st.s.slice():[];
- if(r!=='read'&&r!=='listen')viewJuz=null;
+ const d=(typeof st.depth==='number')?st.depth:lvl(r);
+ depth=d;
  if($('#sheet'))$('#sheet').remove();
- closeDrawer(true);route=r;render();});
+ if(st.drawer&&!isEid()){
+  drawerInHist=true;
+  route=r;if(r!=='read'&&r!=='listen')viewJuz=null;
+  render();if(!drawerOpen())showDrawer();
+  return;
+ }
+ drawerInHist=false;hideDrawer(true);
+ if(pendingDrawer){
+  const pd=pendingDrawer;pendingDrawer=null;
+  route=r;if(r!=='read'&&r!=='listen')viewJuz=null;render();go(pd);return;
+ }
+ if(pendingNav){
+  const pn=pendingNav;pendingNav=null;
+  pauseAudioIf(route,pn);
+  const td=lvl(pn);
+  route=pn;replaceEntry(pn,td);
+  if(pn!=='read'&&pn!=='listen')viewJuz=null;
+  render();return;
+ }
+ pauseAudioIf(route,r);
+ if(r!=='read'&&r!=='listen')viewJuz=null;
+ route=r;render();
+});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const r=b.dataset.go;
  const dOpen=$('#drawer').classList.contains('open');
  if(r==='more'){if(dOpen)closeDrawer();else openDrawer();return;}
- if(dOpen)closeDrawer(true);
  go(r);});
 
 /* ---------- الشريط السفلي: زر «تثبيت التطبيق» فقط لحد ما يتثبّت (v17.2) ---------- */
@@ -621,14 +688,21 @@ function drawerHTML(){
  '<div class="dClub"><img class="lgL" src="media/club_logo_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"><img class="lgD" src="media/club_logo_white_sm.webp" alt="شعار النادي البحري للنيابة الإدارية" style="margin:0 auto"><small>مع تحيات</small><b>النادي البحري<br>للنيابة الإدارية</b></div><div class="dRule hr"></div>'+
  '<button class="dBtn back" data-x="1">'+I.ret+'العودة للتطبيق</button><button class="dBtn" id="exitBtn">'+I.exit+'الخروج من التطبيق</button></div>';
 }
-function openDrawer(){const d=$('#drawer');d.innerHTML=drawerHTML();d.classList.remove('hidden');d.dataset.opening='1';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('open')));
+function openDrawer(){
+ if(!drawerInHist){history.pushState({r:route,depth:depth+1,drawer:true},'','#'+route);depth=depth+1;drawerInHist=true;}
+ showDrawer();
+}
+function showDrawer(){const d=$('#drawer');d.innerHTML=drawerHTML();d.classList.remove('hidden');d.dataset.opening='1';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('open')));
  syncNav();updateChrome();
  d.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>closeDrawer());
  d.querySelector('#dCity').onchange=e=>{LS.set('city',e.target.value);render(true);toast('المواقيت دلوقتي لمدينة '+T.cities[e.target.value].name);};
  d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);d.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));});
  d.querySelector('#exitBtn').onclick=exitApp;
 }
-function closeDrawer(now){const d=$('#drawer');if(!d.classList.contains('open'))return;d.classList.remove('open');d.dataset.opening='0';setTimeout(()=>{if(!d.classList.contains('open'))d.innerHTML='';},now?0:300);
+function closeDrawer(now){
+ if(drawerInHist){drawerInHist=false;hideDrawer(now);history.back();return;}
+ hideDrawer(now);}
+function hideDrawer(now){const d=$('#drawer');if(!d.classList.contains('open'))return;d.classList.remove('open');d.dataset.opening='0';setTimeout(()=>{if(!d.classList.contains('open'))d.innerHTML='';},now?0:300);
  syncNav();updateChrome();}
 function exitApp(){
  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}catch(e){}
@@ -736,8 +810,9 @@ setTheme(LS.get('theme','dark')==='light'?'light':'dark');
 if(Q.get('theme')==='light'||Q.get('theme')==='dark')setTheme(Q.get('theme'));
 if(Q.get('city')&&T.cities[Q.get('city')])LS.set('city',Q.get('city'));
 route=isEid()?'eid':'today';
-navStack=[];
-history.replaceState({r:route,s:[]},'','#'+route);
+navStack=[];depth=0;drawerInHist=false;pendingNav=null;
+/* دايمًا نفتح على «اليوم» ونتجاهل أي #hash في الرابط */
+history.replaceState({r:route,depth:0},'','#'+route);
 $('#nav').innerHTML=
  '<button data-go="today"><span class="icD">'+I.home+'</span><span class="icL">'+I.sunrise+'</span>اليوم</button>'+
  '<button data-go="month">'+I.cal+'الشهر</button>'+
