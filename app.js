@@ -69,6 +69,9 @@ const I={
  books:'<svg viewBox="0 0 60 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 36l24 10 24-10M6 28l24 10 24-10M6 20 30 10l24 10-24 10z"/></svg>',
  mosque:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 4v4M21 6.5h6"/><path d="M12 26c0-8 6-12 12-16 6 4 12 8 12 16"/><path d="M8 26h32v16H8zM14 42v-9a3 3 0 0 1 6 0v9M28 42v-9a3 3 0 0 1 6 0v9"/></svg>',
  openbook:'<svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20 8C15 4 9 3 3 4v20c6-1 12 0 17 4 5-4 11-5 17-4V4c-6-1-12 0-17 4zM20 8v20"/><path d="M7 30 31 22M33 30 9 22" stroke-linecap="round"/></svg>',
+ health:'<svg viewBox="0 0 100 84" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M50 76C30 62 10 48 10 30 10 18 19 10 29 10c9 0 16 5 21 12 5-7 12-12 21-12 10 0 19 8 19 20 0 18-20 32-40 46z" fill="var(--q5)" stroke="var(--q4)" stroke-width="4"/><path d="M20 40h14l5-11 8 22 6-13 4 2h23" stroke="var(--q1)" stroke-width="4.5"/></svg>',
+ charity:'<svg viewBox="0 0 100 84" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M50 60C38 51 26 43 26 32c0-7 5-12 11-12 5 0 9 3 13 7 4-4 8-7 13-7 6 0 11 5 11 12 0 11-12 19-24 28z" fill="var(--q5)" stroke="var(--q4)" stroke-width="3.5"/><path d="M8 52c8 0 12 6 20 10 6 3 14 4 22 4h30c5 0 8 3 8 6s-3 6-8 6H44c-12 0-22-4-36-12" fill="var(--q1)" stroke="var(--q2)" stroke-width="4"/><path d="M8 50v20" stroke="var(--q2)" stroke-width="4"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>',
  star8:'<svg viewBox="0 0 28 28" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round"><path d="M14 2l3 4.3 5.2-.5-.5 5.2L26 14l-4.3 3 .5 5.2-5.2-.5L14 26l-3-4.3-5.2.5.5-5.2L2 14l4.3-3-.5-5.2 5.2.5z"/></svg>'
 };
 const TOP_ORN='<div class="topOrn"><svg viewBox="0 0 220 30"><g fill="#0d5b3e">'+[18,30,42,54,166,178,190,202].map(x=>'<circle cx="'+(220-x)+'" cy="15" r="1.4"/>').join('')+'</g><g fill="#c0501b">'+[64,76,144,156].map(x=>'<path d="M'+x+' 11l4 4-4 4-4-4z"/>').join('')+'</g><g fill="#0d5b3e"><path d="M88 12l3 3-3 3-3-3zM132 12l3 3-3 3-3-3z"/></g><path d="M110 1l3.6 5 6.1-.6-.6 6.1 5 3.5-5 3.6.6 6.1-6.1-.6-3.6 5-3.5-5-6.1.6.6-6.1-5-3.6 5-3.5-.6-6.1 6.1.6z" fill="none" stroke="#c0501b" stroke-width="1.8"/><circle cx="110" cy="15" r="4.6" fill="#c0501b"/><circle cx="110" cy="15" r="2" fill="#fdf2e7"/></svg></div>';
@@ -152,11 +155,13 @@ V.month.after=function(){
 function cityOpts(){const c=city();return CITY_ORDER.map(k=>'<option value="'+k+'"'+(k===c?' selected':'')+'>'+T.cities[k].name+'</option>').join('');}
 V.zad=function(){
  return header()+banner()+'<div class="bdgRow main">'+bdg('زاد رمضان','sm')+'</div>'+
-  '<div class="tiles">'+
+  '<div class="tiles six">'+
   '<button class="card tile" data-go="quran">'+I.quran+'القرآن الكريم</button>'+
   '<button class="card tile" data-go="hadith">'+I.scroll+'أحاديث نبوية</button>'+
   '<button class="card tile" data-go="khawater">'+I.mic+'خواطر</button>'+
   '<button class="card tile" data-go="adhkar">'+I.beads+'الأذكار</button>'+
+  '<button class="card tile" data-go="health">'+I.health+'نصيحة صحية</button>'+
+  '<button class="card tile" data-go="charity">'+I.charity+'عمل خير</button>'+
   '</div>';
 };
 V.zad.fill=true;
@@ -513,6 +518,45 @@ function spawnEidFloat(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncEidFlow();else stopEidFlow();});
 
 
+
+/* ---------- v17.5: نصيحة صحية + عمل خير ---------- */
+function tipCard(pill,txt){
+ return '<div class="card hi tipCard"><div class="hTop"><div class="pillRow"><span class="pill" style="font-size:15px;padding:2px 22px">'+pill+'</span></div></div>'+
+  '<div class="tipTx">'+esc(txt||'')+'</div></div>';
+}
+V.health=function(){
+ const i=dayIdx();
+ return subHead('نصيحة صحية','mosque')+dayPill()+tipCard('نصيحة اليوم',(C.health||[])[i])+
+  '<div class="khDaily">نصيحة جديدة كل يوم</div>';
+};
+function charityKey(i){return 'charity.done.'+i;}
+function charityDone(i){return LS.get(charityKey(i),false)===true;}
+function charityBtnHTML(done){return done?'<span class="ck">✓</span><span>تم بحمد الله</span>':'<span class="ck"></span><span>تم بحمد الله</span>';}
+function charityShareURL(){
+ const i=dayIdx(), deed=(C.charity||[])[i]||'';
+ const url=location.origin+location.pathname;
+ const txt='🌙 عمل خير — '+ar(i+1)+' رمضان\n\n'+deed+'\n\nمن إمساكية النادي البحري للنيابة الإدارية:\n'+url;
+ return 'https://wa.me/?text='+encodeURIComponent(txt);
+}
+V.charity=function(){
+ const i=dayIdx(), done=charityDone(i);
+ return subHead('عمل خير','mosque')+dayPill()+tipCard('عمل اليوم',(C.charity||[])[i])+
+  '<div class="chActs">'+
+  '<button type="button" class="chDone'+(done?' on':'')+'" id="chDone" aria-pressed="'+(done?'true':'false')+'">'+charityBtnHTML(done)+'</button>'+
+  '<a class="chWa" id="chWa" href="'+esc(charityShareURL())+'" target="_blank" rel="noopener"><span class="waIc">'+I.wa+'</span><span>مشاركة عبر واتساب</span></a>'+
+  '</div>';
+};
+V.charity.after=function(){
+ const b=$('#chDone'); if(!b)return;
+ b.onclick=()=>{
+  const i=dayIdx(), done=!charityDone(i);
+  LS.set(charityKey(i),done);
+  b.classList.toggle('on',done);b.setAttribute('aria-pressed',done?'true':'false');
+  b.innerHTML=charityBtnHTML(done);
+  if(done&&navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
+ };
+};
+
 const PARENT={today:'today',month:'month',zad:'zad',eid:'eid'};
 function navOf(r){return PARENT[r]||'zad';}
 
@@ -686,6 +730,7 @@ function drawerHTML(){
  return '<div class="dim" data-x="1"></div><div class="panel" role="dialog" aria-label="المزيد"><div class="dHead"><h2>المزيد</h2><button data-x="1" aria-label="إغلاق">'+I.close+'</button></div><div class="dRule"></div>'+
  '<div class="dSec">اختيار المحافظة</div><div class="dSecL">'+bdg('اختيار المحافظة','xs')+'</div><div class="dSel"><select id="dCity">'+cityOpts()+'</select></div><div class="dRule hr"></div>'+
  '<div class="dSec">مظهر التطبيق</div><div class="dSecL">'+bdg('مظهر التطبيق','xs')+'</div><div class="seg"><button data-t="light" class="'+(t==='light'?'on':'')+'">فاتح</button><button data-t="dark" class="'+(t==='dark'?'on':'')+'">غامق</button></div>'+
+ '<div class="dRule hr"></div><button type="button" class="dBoard" id="dBoard"><span class="dBoardIc">'+I.scroll+'</span><span>كلمة مجلس الإدارة</span></button>'+
  '<div class="dRule hr"></div><div class="dClub"><img class="lgL" src="media/club_logo_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"><img class="lgD" src="media/club_logo_white_sm.webp" alt="شعار النادي البحري للنيابة الإدارية" style="margin:0 auto"><small>مع تحيات</small><b>النادي البحري<br>للنيابة الإدارية</b></div></div>';
 }
 function openDrawer(){
@@ -697,7 +742,36 @@ function showDrawer(){const d=$('#drawer');d.innerHTML=drawerHTML();d.classList.
  d.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>closeDrawer());
  d.querySelector('#dCity').onchange=e=>{LS.set('city',e.target.value);render(true);toast('المواقيت دلوقتي لمدينة '+T.cities[e.target.value].name);};
  d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);d.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));});
+ const db=d.querySelector('#dBoard');if(db)db.onclick=openBoardModal;
 }
+
+/* ---------- v17.5: نافذة كلمة مجلس الإدارة ---------- */
+const BOARD_TEXT=['بسم الله الرحمن الرحيم',
+ 'يسعد مجلس إدارة النادي البحري للنيابة الإدارية أن يهدي السادة الأعضاء وأسرهم هذه الإمساكية الرقمية، رفيقًا يوميًا طوال الشهر الكريم، تجمع مواقيت الصلاة والإمساك والإفطار، وزادًا من الآيات والأحاديث والأدعية. سائلين الله أن يتقبل منا ومنكم صالح الأعمال، وأن يعيد هذه الأيام المباركة على مصرنا الغالية بالخير والأمن والرخاء.',
+ 'مجلس إدارة النادي البحري للنيابة الإدارية'];
+let boardPrevFocus=null;
+function openBoardModal(){
+ if($('#boardModal'))return;
+ boardPrevFocus=document.activeElement;
+ const m=document.createElement('div');m.id='boardModal';m.className='modalBackdrop';
+ m.innerHTML='<div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="boardTitle">'+
+  '<h2 id="boardTitle">كلمة مجلس الإدارة</h2><div class="boardRule"><span>'+I.star8+'</span></div>'+
+  '<div class="boardBody"><p class="boardBasmala">'+esc(BOARD_TEXT[0])+'</p><p class="boardMsg">'+esc(BOARD_TEXT[1])+'</p><p class="boardSign">'+esc(BOARD_TEXT[2])+'</p></div>'+
+  '<button type="button" class="boardClose" id="boardClose">إغلاق</button></div>';
+ m.addEventListener('click',e=>{if(e.target===m)closeBoardModal();});
+ document.body.appendChild(m);
+ m.querySelector('#boardClose').onclick=closeBoardModal;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')));
+ m.querySelector('#boardClose').focus({preventScroll:true});
+}
+function closeBoardModal(){
+ const m=$('#boardModal');if(!m)return;
+ m.classList.remove('open');m.id='boardModalClosing';
+ setTimeout(()=>m.remove(),220);
+ try{if(boardPrevFocus&&boardPrevFocus.focus)boardPrevFocus.focus({preventScroll:true});}catch(e){}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#boardModal')){e.preventDefault();closeBoardModal();}});
+window.addEventListener('popstate',()=>{if($('#boardModal'))closeBoardModal();});
 function closeDrawer(now){
  if(drawerInHist){drawerInHist=false;hideDrawer(now);history.back();return;}
  hideDrawer(now);}
