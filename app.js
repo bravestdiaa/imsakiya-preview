@@ -526,7 +526,10 @@ function tipCard(pill,txt){
 }
 V.health=function(){
  const i=dayIdx();
- return subHead('نصيحة صحية','mosque')+dayPill()+tipCard('نصيحة اليوم',(C.health||[])[i])+
+ const h=(C.health||[])[i]||{};
+ const ht=(h&&typeof h==='object')?h:{t:'',b:h};
+ return subHead('نصيحة صحية','mosque')+dayPill()+'<div class="card hi tipCard healthCard"><div class="hTop"><div class="pillRow"><span class="pill" style="font-size:15px;padding:2px 22px">نصيحة اليوم</span></div></div>'+
+  (ht.t?'<h2 class="tipTitle">'+esc(ht.t)+'</h2>':'')+'<div class="tipBody">'+esc(ht.b||'')+'</div></div>'+
   '<div class="khDaily">نصيحة جديدة كل يوم</div>';
 };
 function charityKey(i){return 'charity.done.'+i;}
@@ -746,6 +749,15 @@ function showDrawer(){const d=$('#drawer');d.innerHTML=drawerHTML();d.classList.
 }
 
 /* ---------- v17.5: نافذة كلمة مجلس الإدارة ---------- */
+/* لوجو النادي المتحرك (نفس لوجو الإنترو): النسخة البيضاء على الغامق، والنسخة الملوّنة المتحركة على الفاتح */
+function boardLogoHTML(){
+ const light=document.documentElement.dataset.theme==='light';
+ const anim=light?'media/club_logo_anim_light':'media/club_logo_anim_white';
+ const still=light?'media/club_logo_720.png':'media/club_logo_720_white.png';
+ const inner=REDUCED?'<img src="'+still+'" width="720" height="600" alt="النادي البحري للنيابة الإدارية">'
+  :'<picture><source srcset="'+anim+'.webp" type="image/webp"><source srcset="'+anim+'.apng" type="image/apng"><img src="'+still+'" width="720" height="600" alt="النادي البحري للنيابة الإدارية"></picture>';
+ return '<div class="boardLogo">'+inner+'</div>';
+}
 const BOARD_TEXT=['بسم الله الرحمن الرحيم',
  'يسعد مجلس إدارة النادي البحري للنيابة الإدارية أن يهدي السادة الأعضاء وأسرهم هذه الإمساكية الرقمية، رفيقًا يوميًا طوال الشهر الكريم، تجمع مواقيت الصلاة والإمساك والإفطار، وزادًا من الآيات والأحاديث والأدعية. سائلين الله أن يتقبل منا ومنكم صالح الأعمال، وأن يعيد هذه الأيام المباركة على مصرنا الغالية بالخير والأمن والرخاء.',
  'مجلس إدارة النادي البحري للنيابة الإدارية'];
@@ -756,7 +768,7 @@ function openBoardModal(){
  const m=document.createElement('div');m.id='boardModal';m.className='modalBackdrop';
  m.innerHTML='<div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="boardTitle">'+
   '<h2 id="boardTitle">كلمة مجلس الإدارة</h2><div class="boardRule"><span>'+I.star8+'</span></div>'+
-  '<div class="boardBody"><p class="boardBasmala">'+esc(BOARD_TEXT[0])+'</p><p class="boardMsg">'+esc(BOARD_TEXT[1])+'</p><p class="boardSign">'+esc(BOARD_TEXT[2])+'</p></div>'+
+  '<div class="boardBody"><p class="boardBasmala">'+esc(BOARD_TEXT[0])+'</p>'+boardLogoHTML()+'<p class="boardMsg">'+esc(BOARD_TEXT[1])+'</p><p class="boardSign">'+esc(BOARD_TEXT[2])+'</p></div>'+
   '<button type="button" class="boardClose" id="boardClose">إغلاق</button></div>';
  m.addEventListener('click',e=>{if(e.target===m)closeBoardModal();});
  document.body.appendChild(m);

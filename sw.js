@@ -1,9 +1,9 @@
-const C='imsakiya-preview-v17-10';
+const C='imsakiya-preview-v17-11';
 const Q='imsakiya-preview-quran';
 const FILES=['./','./index.html','./app.css','./app.js','./data/times.js','./data/content.js','./data/audio.js','./manifest.webmanifest',
  './fonts/Cairo.woff2','./fonts/Amiri-Regular.woff2','./fonts/Amiri-Bold.woff2',
  './media/skyline.webp','./media/club_logo_sm.webp','./media/club_logo_white_sm.webp','./media/club_logo_sm.png','./media/club_logo_white_sm.png',
- './media/club_logo_720_white.png','./media/club_logo_anim_white.webp','./media/club_logo_anim_white.apng',
+ './media/club_logo_720_white.png','./media/club_logo_anim_white.webp','./media/club_logo_anim_white.apng','./media/club_logo_anim_light.webp','./media/club_logo_anim_light.apng','./media/club_logo_720.png',
  './media/club_name_gold.webp','./media/club_name_gold.png','./media/ramadan_mubarak_gold.webp','./media/ramadan_mubarak_gold.png','./media/kul_aam_gold.webp','./media/kul_aam_gold.png',
  './icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 const KEEP=new Set([C,Q]);
