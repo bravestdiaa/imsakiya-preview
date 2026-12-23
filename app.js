@@ -684,9 +684,7 @@ function drawerHTML(){
  return '<div class="dim" data-x="1"></div><div class="panel" role="dialog" aria-label="المزيد"><div class="dHead"><h2>المزيد</h2><button data-x="1" aria-label="إغلاق">'+I.close+'</button></div><div class="dRule"></div>'+
  '<div class="dSec">اختيار المحافظة</div><div class="dSecL">'+bdg('اختيار المحافظة','xs')+'</div><div class="dSel"><select id="dCity">'+cityOpts()+'</select></div><div class="dRule hr"></div>'+
  '<div class="dSec">مظهر التطبيق</div><div class="dSecL">'+bdg('مظهر التطبيق','xs')+'</div><div class="seg"><button data-t="light" class="'+(t==='light'?'on':'')+'">فاتح</button><button data-t="dark" class="'+(t==='dark'?'on':'')+'">غامق</button></div>'+
- '<div class="dRule hr"></div><div class="dSec">طريقة تثبيت التطبيق</div><div class="dSecL">'+bdg('طريقة تثبيت التطبيق','xs')+'</div>'+(isInstalled()?'<div class="instDone">التطبيق مثبّت على جهازك ✓</div>':installHelpHTML())+
- '<div class="dClub"><img class="lgL" src="media/club_logo_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"><img class="lgD" src="media/club_logo_white_sm.webp" alt="شعار النادي البحري للنيابة الإدارية" style="margin:0 auto"><small>مع تحيات</small><b>النادي البحري<br>للنيابة الإدارية</b></div><div class="dRule hr"></div>'+
- '<button class="dBtn back" data-x="1">'+I.ret+'العودة للتطبيق</button><button class="dBtn" id="exitBtn">'+I.exit+'الخروج من التطبيق</button></div>';
+ '<div class="dRule hr"></div><div class="dClub"><img class="lgL" src="media/club_logo_sm.webp" alt="شعار النادي البحري للنيابة الإدارية"><img class="lgD" src="media/club_logo_white_sm.webp" alt="شعار النادي البحري للنيابة الإدارية" style="margin:0 auto"><small>مع تحيات</small><b>النادي البحري<br>للنيابة الإدارية</b></div></div>';
 }
 function openDrawer(){
  if(!drawerInHist){history.pushState({r:route,depth:depth+1,drawer:true},'','#'+route);depth=depth+1;drawerInHist=true;}
@@ -697,7 +695,6 @@ function showDrawer(){const d=$('#drawer');d.innerHTML=drawerHTML();d.classList.
  d.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>closeDrawer());
  d.querySelector('#dCity').onchange=e=>{LS.set('city',e.target.value);render(true);toast('المواقيت دلوقتي لمدينة '+T.cities[e.target.value].name);};
  d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);d.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));});
- d.querySelector('#exitBtn').onclick=exitApp;
 }
 function closeDrawer(now){
  if(drawerInHist){drawerInHist=false;hideDrawer(now);history.back();return;}

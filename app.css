@@ -206,6 +206,7 @@ html[data-theme="light"] .mBar .vd{background:#d8b48c}
 .sel select{appearance:none;-webkit-appearance:none;width:100%;border:1.8px solid var(--gold);border-radius:999px;background:transparent;font-weight:800;font-size:18px;padding:3px 16px 4px 36px;color:var(--gold);text-align:center;text-align-last:center}
 html[data-theme="light"] .sel select{border-color:var(--green);color:var(--green);background:#fff8ee}
 .sel select option{color:#111;background:#fff}
+.mBar .sel select{font-size:15px} /* v17.3: city name only */
 .sel::after{content:"";position:absolute;left:16px;top:50%;width:8px;height:8px;border:solid var(--gold);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 html[data-theme="light"] .sel::after{border-color:var(--green)}
 .shareBtn{flex:1.2;display:flex;align-items:center;gap:10px;border:1.8px solid var(--gold);border-radius:22px;padding:6px 12px;text-align:right}
