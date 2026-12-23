@@ -397,7 +397,7 @@ V.eid=function(){
    '<div class="eidP">موعد صلاة العيد في '+esc(T.cities[city()].name)+'<b>'+t12(eidTime())+' صباحًا</b></div>'+
   '</div>'+
   '<div class="giftArea" id="giftArea"><div class="burst" id="burst"></div>'+
-   '<button class="giftBox" id="giftBox" aria-label="أهلاً بالعيد"><span class="gsvg">'+GIFT+'</span><span class="gLbl">أهلاً بالعيد</span></button>'+
+   '<button class="giftBox" id="giftBox" aria-label="أهلاً بالعيد"><span class="gsvg">'+GIFT+'</span><span class="gLbl">أهلاً بالعيد</span><span class="tapHint" aria-hidden="true"><span class="tapRing"></span><svg class="tapHand" viewBox="0 0 64 80" aria-hidden="true"><path d="M22 41V12.5a6 6 0 0 1 12 0V33.5c1.2-2.6 5-3.2 7-.8c1.6-2.4 5.4-2.2 6.6.4c1.8-1.8 5.4-.8 5.8 2.2l1 11.2c.4 5.2-1 9.6-3.6 13.2l-2.3 3.3v8.5H24.5v-6.8l-8.8-11.6c-2.2-2.9-1.6-6.6 1-8.2c2.2-1.4 4.8-.6 6.6 1.8z" fill="#fff" stroke="#23304a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 36.5v8.5M41 36v9M47.6 36.6v8" fill="none" stroke="#c9cfdb" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>'+
    '<div class="eidAudio hidden" id="eidCtl"><button id="eidToggle" aria-label="إيقاف الأغنية">'+I.pause+'</button><span>أهلاً بالعيد</span></div>'+
    '<button type="button" class="eidRestart hidden" id="eidRestart">البدء من جديد</button>'+
   '</div>'+
