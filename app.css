@@ -666,13 +666,16 @@ html[data-theme="light"] .subLight h1{padding:0 54px}
 /* ===== v17.4: يد تشير وتضغط على بوكس العيد (تظهر وتختفي بتلاشي) ===== */
 /* ===== v17.4b: تظهر بعد 5 ثوانٍ، ضغطة واحدة بطيئة، وتكرار بعد 10 ثوانٍ من الاختفاء ===== */
 .tapHint{position:absolute;left:50%;top:98px;width:62px;height:78px;margin-left:-16px;pointer-events:none;z-index:5;opacity:0;
-  animation:tapHintCycle 13s ease-in-out 5s infinite both;will-change:opacity,transform}
+  will-change:opacity,transform}
+.giftBox.hint-armed .tapHint{animation:tapHintCycle 13s ease-in-out 5s infinite both}
 .tapHand{display:block;width:100%;height:100%;overflow:visible;transform-origin:44% 8%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));
-  animation:tapHandPress 13s ease-in-out 5s infinite both}
+}
+.giftBox.hint-armed .tapHand{animation:tapHandPress 13s ease-in-out 5s infinite both}
 html[data-theme="light"] .tapHand{filter:drop-shadow(0 2px 4px rgba(40,20,10,.38))}
 .tapRing{position:absolute;left:44%;top:8%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #ffe066;box-shadow:0 0 8px rgba(255,216,74,.6),inset 0 0 6px rgba(255,216,74,.35);
   background:radial-gradient(circle,rgba(255,216,74,.45) 0%,rgba(255,216,74,0) 70%);opacity:0;transform:scale(.35);
-  animation:tapRingPulse 13s ease-out 5s infinite both}
+}
+.giftBox.hint-armed .tapRing{animation:tapRingPulse 13s ease-out 5s infinite both}
 html[data-theme="light"] .tapRing{border-color:#f2b91f;box-shadow:0 0 8px rgba(255,210,60,.8),inset 0 0 6px rgba(255,210,60,.4);background:radial-gradient(circle,rgba(232,170,30,.42) 0%,rgba(232,170,30,0) 70%)}
 @keyframes tapHintCycle{
   0%{opacity:0;transform:translate(6px,10px) scale(1)}
@@ -698,7 +701,7 @@ html[data-theme="light"] .tapRing{border-color:#f2b91f;box-shadow:0 0 8px rgba(2
 .giftBox.open .tapRing,.giftBox.repack .tapRing{opacity:0}
 @media (max-height:760px){.tapHint{top:86px;width:56px;height:70px}}
 @media (prefers-reduced-motion:reduce){
-  .tapHint{animation:none!important;opacity:.92;transform:none}
+  .giftBox.hint-armed .tapHint{animation:none!important;opacity:.92;transform:none}
   .tapHand{animation:none!important}
   .tapRing{display:none}
 }

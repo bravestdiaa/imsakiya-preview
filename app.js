@@ -406,6 +406,7 @@ V.eid=function(){
 let eidAudio=null, eidOpened=false, eidRepack=false;
 V.eid.after=function(){
  const box=$('#giftBox'); if(!box)return;
+ if(eidHintArmed)box.classList.add('hint-armed');
  const ctl=$('#eidCtl'), tg=$('#eidToggle'), rs=$('#eidRestart');
  const setIc=()=>{tg.innerHTML=(eidAudio&&!eidAudio.paused)?I.pause:I.play;};
  const showCtl=on=>{ctl.classList.toggle('hidden',!on);if(rs)rs.classList.toggle('hidden',!on);};
@@ -524,6 +525,7 @@ function render(keepScroll){
  const el=$('#view');const y=keepScroll?scrollY:0;
  el.className=(v.fill?'fill':'')+(route==='eid'?' eidView':'');
  if(route!=='eid')stopEidFlow();
+ syncEidWake();
  el.innerHTML=v();
  if(!isEid()&&!MAINS.includes(route))el.insertAdjacentHTML('afterbegin',TOP_BACK);
  syncNav();
@@ -828,7 +830,43 @@ if(!$('#eidTheme')){const et=document.createElement('button');et.id='eidTheme';e
 if(!$('#installBtn')){const ib=document.createElement('button');ib.id='installBtn';ib.type='button';
  ib.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 2.6h6.8"/><path d="M8.6 5.6h6.8"/><path d="M12 8.4v7.2"/><path d="M7.4 12.2 12 16.6l4.6-4.4" fill="#fff" stroke="#fff"/><path d="M4.2 20.4h15.6" stroke-width="2.6"/></svg><span>تثبيت التطبيق</span>';
  $('#foot').appendChild(ib);ib.onclick=installClick;}
-render();startIntro();
+
+/* ===== v17.5: عدّاد اليد يبدأ بعد انتهاء المقدمة + إبقاء الشاشة صاحية في صفحة العيد ===== */
+let eidHintArmed=false;
+function armEidHint(){eidHintArmed=true;const b=$('#giftBox');if(b)b.classList.add('hint-armed');}
+function introShowing(){return !!($('#intro')||$('#qintro'));}
+function watchIntroForHint(){
+ if(!introShowing()){armEidHint();return;}
+ const mo=new MutationObserver(()=>{if(!introShowing()){mo.disconnect();armEidHint();}});
+ mo.observe(document.body,{childList:true,subtree:true});
+}
+let eidWake=null, eidWakePending=false, eidWakeRetryOn=false;
+function eidScreenOn(){return route==='eid'&&isEid();}
+function wakeGesture(){if(!eidScreenOn()){disarmWakeRetry();return;}acquireEidWake();}
+function armWakeRetry(){if(eidWakeRetryOn)return;eidWakeRetryOn=true;document.addEventListener('pointerdown',wakeGesture,true);document.addEventListener('click',wakeGesture,true);}
+function disarmWakeRetry(){if(!eidWakeRetryOn)return;eidWakeRetryOn=false;document.removeEventListener('pointerdown',wakeGesture,true);document.removeEventListener('click',wakeGesture,true);}
+async function acquireEidWake(){
+ if(!('wakeLock' in navigator)||eidWake||eidWakePending)return;
+ if(!eidScreenOn()||document.visibilityState!=='visible')return;
+ eidWakePending=true;
+ try{
+  const s=await navigator.wakeLock.request('screen');
+  eidWakePending=false;
+  if(!eidScreenOn()){try{s.release().catch(()=>{});}catch(e){}return;}
+  eidWake=s;
+  s.addEventListener('release',()=>{if(eidWake===s)eidWake=null;});
+  disarmWakeRetry();
+ }catch(e){eidWakePending=false;if(eidScreenOn())armWakeRetry();}
+}
+function releaseEidWake(){
+ disarmWakeRetry();
+ const s=eidWake;eidWake=null;
+ if(s){try{s.release().catch(()=>{});}catch(e){}}
+}
+function syncEidWake(){if(eidScreenOn())acquireEidWake();else releaseEidWake();}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&eidScreenOn())acquireEidWake();});
+window.addEventListener('pagehide',releaseEidWake);
+render();startIntro();watchIntroForHint();
 let lastDay=todayIdx();setInterval(()=>{const t=todayIdx();if(t!==lastDay){lastDay=t;if(['today','month','quran','hadith','khawater','eid'].includes(route)||isEid())render(true);}},30000);
 if(Q.get('open')==='more')openDrawer();
 if('serviceWorker' in navigator&&!Q.has('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));
