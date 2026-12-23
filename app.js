@@ -766,9 +766,9 @@ function openBoardModal(){
  if($('#boardModal'))return;
  boardPrevFocus=document.activeElement;
  const m=document.createElement('div');m.id='boardModal';m.className='modalBackdrop';
- m.innerHTML='<div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="boardTitle">'+
-  '<h2 id="boardTitle">كلمة مجلس الإدارة</h2><div class="boardRule"><span>'+I.star8+'</span></div>'+
-  '<div class="boardBody"><p class="boardBasmala">'+esc(BOARD_TEXT[0])+'</p>'+boardLogoHTML()+'<p class="boardMsg">'+esc(BOARD_TEXT[1])+'</p><p class="boardSign">'+esc(BOARD_TEXT[2])+'</p></div>'+
+ m.innerHTML='<div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="boardSubtitle">'+
+  '<h2 id="boardTitle">'+esc(BOARD_TEXT[0])+'</h2><div class="boardRule"><span>'+I.star8+'</span></div>'+
+  '<div class="boardBody"><p class="boardBasmala" id="boardSubtitle">كلمة مجلس الإدارة</p>'+boardLogoHTML()+'<p class="boardMsg">'+esc(BOARD_TEXT[1])+'</p><p class="boardSign">'+esc(BOARD_TEXT[2])+'</p></div>'+
   '<button type="button" class="boardClose" id="boardClose">إغلاق</button></div>';
  m.addEventListener('click',e=>{if(e.target===m)closeBoardModal();});
  document.body.appendChild(m);
